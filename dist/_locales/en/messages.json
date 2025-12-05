@@ -1,0 +1,26 @@
+{
+	"add": {
+		"message": "add"
+	},
+	"please_select_a_bookmark_folder_first": {
+		"message": "Please select a bookmark folder first"
+	},
+	"ok": {
+		"message": "OK"
+	},
+	"select_item": {
+		"message": "Select item"
+	},
+	"settings": {
+		"message": "Settings"
+	},
+	"background": {
+		"message": "Background"
+	},
+	"choose_img": {
+		"message": "Choose image"
+	},
+	"bookmark_folder": {
+		"message": "Bookmark folder"
+	}
+}

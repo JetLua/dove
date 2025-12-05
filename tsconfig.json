@@ -1,0 +1,33 @@
+{
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"strictNullChecks": true,
+		"noImplicitAny": true,
+		"verbatimModuleSyntax": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true,
+		"module": "esnext",
+		"target": "esnext",
+		"moduleResolution": "bundler",
+		"lib": ["esnext", "DOM"],
+		"types": ["vite/client", "@types/chrome"],
+		"baseUrl": ".",
+		"paths": {
+			"@/*": ["src/*"],
+			"$lib/*": ["src/lib/*"],
+		},
+		"outDir": "dist"
+	},
+	"include": [
+		"src/**/*.ts",
+    "src/**/*.svelte"
+	],
+	"exclude": [
+		"dist", "build", ".wrangler"
+	]
+}

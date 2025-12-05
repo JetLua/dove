@@ -1,0 +1,33 @@
+{
+	"name": "@relax/svelte",
+	"version": "0.0.1",
+	"scripts": {
+		"dev": "vite dev --host",
+		"build": "vite build",
+		"build:tiny": "export lib=tiny && vite build",
+		"build:full": "export lib=full && vite build",
+		"build:classic": "export lib=classic && vite build",
+		"build:product": "export lib=product && vite build"
+	},
+	"devDependencies": {
+		"@types/node": "latest",
+		"postcss-load-config": "latest",
+		"sass": "latest",
+		"svelte": "latest",
+		"svelte-preprocess": "latest",
+		"tailwindcss": "latest",
+		"vite": "latest",
+		"@tailwindcss/postcss": "latest",
+		"typescript": "latest",
+		"@types/chrome": "latest"
+	},
+	"type": "module",
+	"dependencies": {
+		"@sveltejs/kit": "latest",
+		"@sveltejs/vite-plugin-svelte": "latest",
+		"axios": "latest",
+		"clsx": "latest",
+		"dayjs": "latest",
+		"zod": "latest"
+	}
+}

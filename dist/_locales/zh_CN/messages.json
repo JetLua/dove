@@ -1,0 +1,26 @@
+{
+	"add": {
+		"message": "添加"
+	},
+	"please_select_a_bookmark_folder_first": {
+		"message": "请先选择一个书签文件夹"
+	},
+	"ok": {
+		"message": "确定"
+	},
+	"select_item": {
+		"message": "选择一项"
+	},
+	"settings": {
+		"message": "设置"
+	},
+	"background": {
+		"message": "背景"
+	},
+	"choose_img": {
+		"message": "选择图片"
+	},
+	"bookmark_folder": {
+		"message": "书签文件夹"
+	}
+}
