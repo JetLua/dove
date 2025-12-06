@@ -1,13 +1,8 @@
 <script lang="ts">
-  import {onMount} from 'svelte'
-
-  const fid = $derived('47')
-  let groups = $state.raw<Array<[string, TreeNode[]]>>([])
-
-
-  // chrome.bookmarks.getTree().then(r => {
-  //   console.log(format(r))
-  // })
+  import {onMount, getAbortSignal} from 'svelte'
+  import {on} from 'svelte/events'
+  import {onKeyDown, debounce} from '$lib/core'
+  import Tooltip from '$lib/ui/Tooltip.svelte'
 
   type TreeNode = {
     title: string
@@ -16,25 +11,27 @@
     children: TreeNode[]
   }
 
+  const snap = $state({
+    i: 0,
+    offset: 0,
+    doing: 0,
+  })
 
+  const fid = $derived('47')
+  let groups = $state.raw<Array<[string, TreeNode[]]>>([])
+  const items = $derived(groups[snap.i])
+  const next = $derived(groups[limit(snap.i + 1)])
+  const prev = $derived(groups[limit(snap.i - 1)])
 
-  // 将书签数据格式化成标准数据
-  function format(r: chrome.bookmarks.BookmarkTreeNode[]) {
-    const results = [] as TreeNode[]
-    for (const item of r) {
-      if (item.children) {
-        if (item.id === '0') {
-          results.push(...format(item.children))
-        } else {
-          results.push({
-            key: item.id,
-            label: item.title || item.id,
-            children: format(item.children)
-          })
-        }
-      }
-    }
-    return results
+  let tid: number
+  /** transition 是否运行 */
+  // let doing = false
+
+  function limit(i: number) {
+    const total = groups.length
+    if (i > total - 1) return i - total
+    if (i < 0) return i + total
+    return i
   }
 
   function group(r: TreeNode[], name: string) {
@@ -62,6 +59,34 @@
     return url.toString()
   }
 
+  function jump(uri: string) {
+    location.href = uri
+  }
+
+  function onWheel(e: WheelEvent) {
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    if (snap.doing) return
+    const dir = Math.sign(e.deltaX)
+    if (!dir) return
+    snap.offset = dir
+    snap.doing = dir
+    clearTimeout(tid)
+    tid = setTimeout(() => {
+      snap.doing = 0
+    }, 1e3)
+  }
+
+  const onEnd = debounce((e: TransitionEvent) => {
+    snap.i = limit(snap.i + snap.doing)
+    snap.offset = 0
+  }, .2)
+
+  onMount(() => {
+    const signal = getAbortSignal()
+    on(document.documentElement, 'wheel', onWheel, {passive: false, signal})
+  })
+
 
   onMount(() => {
     chrome.bookmarks.getSubTree(fid).then(r => {
@@ -70,28 +95,47 @@
   })
 </script>
 
-<div class="root w-full h-full grid grid-rows-[80px_1fr_50px]">
-  <p class="text-sky-500 flex items-center justify-center">
-    <span class="text-md/none px-3 text-white/80 py-1 bg-black/50 rounded-full font-bold">Shopify</span>
-  </p>
-  <div class="@container overflow-auto">
-    <div class="m-auto w-fit grid grid-cols-1 @3xs:grid-cols-2 @xs:grid-cols-3 @md:grid-cols-4 @xl:grid-cols-5 @3xl:grid-cols-6 @4xl:grid-cols-7 @5xl:grid-cols-8 @6xl:grid-cols-9 @7xl:grid-cols-10 gap-2">
-      {#if groups[0]?.[1]}
-        {#each groups[0][1] as g, i}
-          <div class="flex flex-col items-center justify-center aspect-square bg-white/50 w-20 rounded-md overflow-hidden shadow-lg cursor-pointer" title={g.title}>
-            <img src={icon(g.url)} alt="" class="aspect-square w-2/5"/>
-            <p class="text-center whitespace-nowrap overflow-hidden mt-2 w-4/5 text-ellipsis text-zinc-700">{g.title}</p>
-          </div>
-        {/each}
-      {/if}
-    </div>
+<div class="root w-full h-full flex flex-col select-none">
+  <div style:--offset={snap.offset}
+    ontransitionend={onEnd}
+    class="flex-1 w-full relative overflow-hidden">
+    <!-- prev -->
+    {#if prev}{@render item(prev, 'right-full')}{/if}
+    <!-- current -->
+    {#if items}{@render item(items, 'left-0')}{/if}
+    <!-- next -->
+    {#if next}{@render item(next, 'left-full')}{/if}
   </div>
-  <div class="flex items-center justify-center gap-2">
-    {#each {length: groups.length} as _, i}
-      <p class="w-1.5 aspect-square rounded-full bg-teal-600/60"></p>
+  <div class="flex items-center justify-center gap-2 h-12">
+    {#each groups as g, i}
+      <Tooltip title={g[0]}>
+        <button
+          aria-label={g[0]}
+          onclick={() => snap.i = i}
+          class={['w-4 aspect-5/2 rounded-full cursor-pointer', i === limit(snap.i + snap.offset) ? 'bg-red-400/60' : 'bg-white/50']}
+        ></button>
+      </Tooltip>
     {/each}
   </div>
 </div>
+
+{#snippet item(v: [string, TreeNode[]], cls?: string)}
+  <div class={['absolute top-0 w-full h-full flex flex-col translate-x-[calc(var(--offset)*-100%)]', cls, snap.offset ? 'transition-transform duration-500' : '']}>
+    <p class="text-sky-500 flex items-center justify-center h-20">
+      <span class="text-md/none px-3 text-white/80 py-1 bg-black/50 rounded-full font-bold">{v[0]}</span>
+    </p>
+    <div class="@container overflow-auto flex-1">
+      <div class="m-auto w-fit grid grid-cols-1 @3xs:grid-cols-2 @xs:grid-cols-3 @md:grid-cols-4 @xl:grid-cols-5 @3xl:grid-cols-6 @4xl:grid-cols-7 @5xl:grid-cols-8 @6xl:grid-cols-9 @7xl:grid-cols-10 gap-2">
+          {#each v[1] as g (g.id)}
+            <div class="flex flex-col items-center justify-center aspect-square bg-white/50 w-20 rounded-md overflow-hidden shadow-lg cursor-pointer" tabindex="0" role="button" onkeydown={onKeyDown} title={g.title} onclick={jump.bind(null, g.url)}>
+              <img src={icon(g.url)} alt="" class="aspect-square w-2/5"/>
+              <p class="text-center whitespace-nowrap overflow-hidden mt-2 w-4/5 text-ellipsis text-zinc-700">{g.title}</p>
+            </div>
+          {/each}
+      </div>
+    </div>
+  </div>
+{/snippet}
 
 <style lang="scss">
   .root {
