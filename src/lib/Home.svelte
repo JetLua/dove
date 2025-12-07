@@ -2,6 +2,7 @@
   import {onMount, getAbortSignal} from 'svelte'
   import {on} from 'svelte/events'
   import {onKeyDown, debounce} from '$lib/core'
+  import {mem} from '$lib/store.svelte'
   import Tooltip from '$lib/ui/Tooltip.svelte'
 
   type TreeNode = {
@@ -17,7 +18,7 @@
     doing: 0,
   })
 
-  const fid = $derived('47')
+  const fid = $derived(mem.fid)
   let groups = $state.raw<Array<[string, TreeNode[]]>>([])
   const items = $derived(groups[snap.i])
   const next = $derived(groups[limit(snap.i + 1)])
