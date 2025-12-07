@@ -1,6 +1,8 @@
 <script lang="ts">
-  import {onMount, getAbortSignal} from 'svelte'
+  import {Settings} from '@lucide/svelte'
   import {on} from 'svelte/events'
+  import {onMount, getAbortSignal} from 'svelte'
+
   import {onKeyDown, debounce} from '$lib/core'
   import {mem} from '$lib/store.svelte'
   import Tooltip from '$lib/ui/Tooltip.svelte'
@@ -65,6 +67,11 @@
   }
 
   function onWheel(e: WheelEvent) {
+    const x = Math.abs(e.deltaX)
+    const y = Math.abs(e.deltaY)
+    // 竖直滚动则返回
+    if (!x || x < y) return
+    if (groups.length < 2) return
     e.preventDefault()
     e.stopImmediatePropagation()
     if (snap.doing) return
@@ -78,7 +85,7 @@
     }, 1e3)
   }
 
-  const onEnd = debounce((e: TransitionEvent) => {
+  const onEnd = debounce(() => {
     snap.i = limit(snap.i + snap.doing)
     snap.offset = 0
   }, .2)
@@ -118,6 +125,15 @@
       </Tooltip>
     {/each}
   </div>
+</div>
+
+<button class="fixed right-4 bottom-4 z-3 cursor-pointer bg-white/50 rounded-full p-2">
+  <Settings class="stroke-zinc-600" size={18}/>
+</button>
+
+<!-- settings panel -->
+<div>
+
 </div>
 
 {#snippet item(v: [string, TreeNode[]], cls?: string)}

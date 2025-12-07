@@ -23,6 +23,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@lucide/svelte": "latest",
 		"@sveltejs/kit": "latest",
 		"@sveltejs/vite-plugin-svelte": "latest",
 		"axios": "latest",
