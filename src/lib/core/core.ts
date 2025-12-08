@@ -19,3 +19,9 @@ export function debounce<T extends (...args: any[]) => any>(fn: T, t = .1) {
     }, t * 1e3)
   }
 }
+
+export function start(fn: Function) {
+  if ('startViewTransition' in document) {
+    document.startViewTransition(() => fn())
+  } else fn()
+}

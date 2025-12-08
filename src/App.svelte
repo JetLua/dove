@@ -1,6 +1,7 @@
 <script lang="ts">
   import {tick} from 'svelte'
   import Home from '$lib/Home.svelte'
+  import Popup from '$lib/Popup.svelte'
   import {mem} from '$lib/store.svelte'
   import {FOLDER_FID_KEY} from '$lib/core'
 
@@ -33,7 +34,11 @@
 {#if !mem.ready}
   <div class="root w-full h-full flex flex-col items-center justify-center"></div>
 {:else if mem.fid}
-  <Home/>
+  {#if import.meta.env.page === 'home'}
+    <Home/>
+  {:else}
+    <Popup/>
+  {/if}
 {:else}
   <div class="root w-full h-full flex flex-col items-center justify-center">
     <div class="w-4/5 max-w-80 bg-white/50 p-3 rounded-lg corner-squircle shadow-lg">
@@ -57,6 +62,8 @@
         onclick={() => {
           mem.fid = snap.selectedId
           chrome.storage.sync.set({[FOLDER_FID_KEY]: snap.selectedId})
+          snap.selectedId = ''
+          snap.selectedName = ''
         }}
         class={['cursor-pointer shadow-md w-full h-8 rounded-md corner-squircle bg-sky-500/80 text-white mt-3 disabled:bg-zinc-400 disabled:cursor-not-allowed disabled:shadow-none']}
       >{chrome.i18n.getMessage('ok')}</button>

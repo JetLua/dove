@@ -22,5 +22,8 @@
 	},
 	"bookmark_folder": {
 		"message": "Bookmark folder"
+	},
+	"choose_a_different_bookmark_folder": {
+		"message": "reset bookmark folder"
 	}
 }

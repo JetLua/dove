@@ -1,9 +1,9 @@
 <script lang="ts">
-  import {Settings} from '@lucide/svelte'
+  import {Settings, X} from '@lucide/svelte'
   import {on} from 'svelte/events'
   import {onMount, getAbortSignal} from 'svelte'
 
-  import {onKeyDown, debounce} from '$lib/core'
+  import {onKeyDown, debounce, start, FOLDER_FID_KEY} from '$lib/core'
   import {mem} from '$lib/store.svelte'
   import Tooltip from '$lib/ui/Tooltip.svelte'
 
@@ -18,6 +18,7 @@
     i: 0,
     offset: 0,
     doing: 0,
+    panel: false
   })
 
   const fid = $derived(mem.fid)
@@ -27,8 +28,6 @@
   const prev = $derived(groups[limit(snap.i - 1)])
 
   let tid: number
-  /** transition 是否运行 */
-  // let doing = false
 
   function limit(i: number) {
     const total = groups.length
@@ -127,14 +126,37 @@
   </div>
 </div>
 
-<button class="fixed right-4 bottom-4 z-3 cursor-pointer bg-white/50 rounded-full p-2">
-  <Settings class="stroke-zinc-600" size={18}/>
+{#if !snap.panel}
+<button
+  onclick={() => {
+    start(() => {
+      snap.panel = true
+    })
+  }}
+  style:view-transition-name="apple"
+  class="fixed right-4 bottom-4 z-3 cursor-pointer bg-white/50 rounded-full p-2">
+  <Settings class="stroke-zinc-500 hover:stroke-zinc-600" size={18}/>
 </button>
+{/if}
 
 <!-- settings panel -->
-<div>
-
+{#if snap.panel}
+<div
+  style:view-transition-name="apple"
+  class="bg-white/50 rounded-md corner-squircle fixed bottom-4 right-4 p-2 flex flex-col items-center gap-2">
+  <button
+    onclick={() => {
+      mem.fid = ''
+      chrome.storage.sync.set({[FOLDER_FID_KEY]: ''})
+    }}
+    class="bg-sky-500/80 cursor-pointer hover:shadow-md text-white capitalize text-xs rounded-md corner-squircle p-2">{chrome.i18n.getMessage('choose_a_different_bookmark_folder')}</button>
+  <button
+    class="cursor-pointer bg-white/50 rounded-full p-1 self-end"
+    onclick={() => start(() => snap.panel = false)}>
+    <X class="stroke-zinc-500 hover:stroke-zinc-600" size={18}/>
+  </button>
 </div>
+{/if}
 
 {#snippet item(v: [string, TreeNode[]], cls?: string)}
   <div class={['absolute top-0 w-full h-full flex flex-col translate-x-[calc(var(--offset)*-100%)]', cls, snap.offset ? 'transition-transform duration-500' : '']}>
@@ -159,5 +181,15 @@
     mix-blend-mode: screen;
     background: radial-gradient(circle at 30% 30%, #ff8a80f9, transparent 90%),
       radial-gradient(circle at 70% 70%, #82b1ff8f, transparent 80%)
+  }
+
+  ::view-transition-new(apple) {
+    animation-duration: .3s;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  ::view-transition-old(apple) {
+    display: none;
   }
 </style>

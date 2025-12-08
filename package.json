@@ -4,7 +4,7 @@
 	"scripts": {
 		"dev": "vite dev --host",
 		"build": "vite build",
-		"build:tiny": "export lib=tiny && vite build",
+		"build:popup": "export page=popup && vite build",
 		"build:full": "export lib=full && vite build",
 		"build:classic": "export lib=classic && vite build",
 		"build:product": "export lib=product && vite build"
