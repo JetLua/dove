@@ -2,8 +2,45 @@
 
 @theme {
   --corner-squircle: squircle;
+  --color-g1: var(--color-g1);
+  --color-g2: var(--color-g2);
 }
 
 @utility corner-* {
   corner-shape: --value(--corner-*);
+}
+
+:root {
+  --color-g1: #ff8a80f9;
+  --color-g2: #82b1ff8f;
+  --color-outer: transparent;
+}
+
+@layer base {
+  body, html {
+    width: 100%;
+    height: 100%;
+  }
+
+  .bg {
+    background: radial-gradient(circle at 30% 30%, var(--color-g1), var(--color-outer) 90%),
+      radial-gradient(circle at 70% 70%, var(--color-g2), var(--color-outer) 80%);
+  }
+
+  ::view-transition-new(apple) {
+    animation-duration: .3s;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  ::view-transition-old(apple) {
+    display: none;
+  }
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .bg {
+    background: linear-gradient(to bottom, #232326fe, #02232fe4);
+  }
 }

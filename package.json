@@ -3,11 +3,8 @@
 	"version": "0.0.1",
 	"scripts": {
 		"dev": "vite dev --host",
-		"build": "vite build",
-		"build:popup": "export page=popup && vite build",
-		"build:full": "export lib=full && vite build",
-		"build:classic": "export lib=classic && vite build",
-		"build:product": "export lib=product && vite build"
+		"build:popup": "export page=popup && vite build -w",
+		"build:home": "export page=home && vite build -w"
 	},
 	"devDependencies": {
 		"@types/node": "latest",

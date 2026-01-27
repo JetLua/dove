@@ -1,7 +1,5 @@
 <script lang="ts">
   import {tick} from 'svelte'
-  import Home from '$lib/Home.svelte'
-  import Popup from '$lib/Popup.svelte'
   import {mem} from '$lib/store.svelte'
   import {FOLDER_FID_KEY} from '$lib/core'
 
@@ -35,14 +33,18 @@
   <div class="root w-full h-full flex flex-col items-center justify-center"></div>
 {:else if mem.fid}
   {#if import.meta.env.page === 'home'}
-    <Home/>
+    {#await import('$lib/Home.svelte') then {default: Home}}
+      <Home/>
+    {/await}
   {:else}
-    <Popup/>
+    {#await import('$lib/Popup.svelte') then {default: Popup}}
+      <Popup/>
+    {/await}
   {/if}
 {:else}
   <div class="root w-full h-full flex flex-col items-center justify-center">
-    <div class="w-4/5 max-w-80 bg-white/50 p-3 rounded-lg corner-squircle shadow-lg">
-      <p class="text-md font-bold text-slate-700">{chrome.i18n.getMessage('please_select_a_bookmark_folder_first')}</p>
+    <div class="w-4/5 max-w-80 bg-white/50 dark:bg-zinc-600/50 p-3 rounded-lg corner-squircle shadow-lg">
+      <p class="text-md font-bold text-slate-700 dark:text-slate-500">{chrome.i18n.getMessage('please_select_a_bookmark_folder_first')}</p>
       <div class="border-1 border-slate-400/50 rounded-md corner-squircle h-8 mt-3 relative group" tabindex="0" role="button">
         <input class="w-full h-full block outline-none text-sm leading-none px-2 text-zinc-700" readonly bind:value={snap.selectedName}/>
         <div class="absolute w-full h-50 rounded-md corner-squircle bg-white top-full mt-1 shadow-md border-1 border-slate-300 pop group-focus-within:block hidden starting:opacity-0 transition-all duration-500 starting:-translate-y-2 overflow-auto">
@@ -70,11 +72,3 @@
     </div>
   </div>
 {/if}
-
-<style lang="scss">
-  .root {
-    mix-blend-mode: screen;
-    background: radial-gradient(circle at 30% 30%, #ff8a80f9, transparent 90%),
-      radial-gradient(circle at 70% 70%, #82b1ff8f, transparent 80%)
-  }
-</style>

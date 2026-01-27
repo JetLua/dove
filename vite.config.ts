@@ -4,6 +4,9 @@ import {svelte} from '@sveltejs/vite-plugin-svelte'
 
 export default defineConfig({
   base: './',
+  define: {
+    'import.meta.env.page': JSON.stringify(process.env.page)
+  },
   plugins: [
     svelte(),
   ],

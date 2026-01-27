@@ -134,9 +134,9 @@
     <div class="@container overflow-auto flex-1">
       <div class="m-auto w-fit grid grid-cols-1 @3xs:grid-cols-2 @xs:grid-cols-3 @md:grid-cols-4 @xl:grid-cols-5 @3xl:grid-cols-6 @4xl:grid-cols-7 @5xl:grid-cols-8 @6xl:grid-cols-9 @7xl:grid-cols-10 gap-2">
           {#each v[1] as g (g.id)}
-            <div class="flex flex-col items-center justify-center aspect-square bg-white/50 w-20 rounded-md overflow-hidden shadow-lg cursor-pointer" tabindex="0" role="button" onkeydown={onKeyDown} title={g.title} onclick={jump.bind(null, g.url)}>
+            <div class="flex flex-col items-center justify-center aspect-square bg-white/50 dark:bg-zinc-600/50 w-20 rounded-md overflow-hidden shadow-lg cursor-pointer" tabindex="0" role="button" onkeydown={onKeyDown} title={g.title} onclick={jump.bind(null, g.url)}>
               <img src={icon(g.url)} alt="" class="aspect-square w-2/5"/>
-              <p class="text-center whitespace-nowrap overflow-hidden mt-2 w-4/5 text-ellipsis text-zinc-700">{g.title}</p>
+              <p class="text-center whitespace-nowrap overflow-hidden mt-2 w-4/5 text-ellipsis text-zinc-700 dark:text-white/70">{g.title}</p>
             </div>
           {/each}
       </div>
@@ -145,24 +145,8 @@
 {/snippet}
 
 <style lang="scss">
-  .root {
-    mix-blend-mode: screen;
-    background: radial-gradient(circle at 30% 30%, #ff8a80f9, transparent 90%),
-      radial-gradient(circle at 70% 70%, #82b1ff8f, transparent 80%)
-  }
-
-  ::view-transition-new(apple) {
-    animation-duration: .3s;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  ::view-transition-old(apple) {
-    display: none;
-  }
-
   :global(body) {
-    width: 800px;
-    height: 600px;
+    min-width: 800px;
+    min-height: 600px;
   }
 </style>
