@@ -1,0 +1,14 @@
+{
+  "name": "dove-site",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "dove.hape.app",
+      "custom_domain": true
+    }
+  ]
+}
