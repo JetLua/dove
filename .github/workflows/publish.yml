@@ -1,0 +1,98 @@
+name: Publish to Chrome Web Store
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      upload_only:
+        description: 'Upload draft only without publishing'
+        required: false
+        type: boolean
+        default: false
+      publish_type:
+        description: 'Chrome Web Store publish type'
+        required: false
+        type: choice
+        default: DEFAULT_PUBLISH
+        options:
+          - DEFAULT_PUBLISH
+          - STAGED_PUBLISH
+
+concurrency:
+  group: cws-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify manifest version
+        id: meta
+        run: |
+          VERSION=$(node -e "const m = require('./dist/manifest.json'); if (!m.version) process.exit(1); console.log(m.version);")
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            EXPECTED="v${VERSION}"
+            if [ "${{ github.ref_name }}" != "$EXPECTED" ]; then
+              echo "Tag mismatch: got ${{ github.ref_name }}, expected ${EXPECTED} (from dist/manifest.json)"
+              exit 1
+            fi
+          fi
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build extension
+        run: bun run build
+
+      - name: Package zip
+        run: node scripts/package.mjs --out "dove-${{ steps.meta.outputs.version }}.zip"
+
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dove-${{ steps.meta.outputs.version }}
+          path: dove-${{ steps.meta.outputs.version }}.zip
+          retention-days: 30
+
+      - name: Create or update GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ZIP="dove-${{ steps.meta.outputs.version }}.zip"
+          TAG="${{ github.ref_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --title "Dove $TAG" --generate-notes
+          fi
+
+      - name: Publish to Chrome Web Store
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          ARGS="--zip dove-${{ steps.meta.outputs.version }}.zip --publish-type ${{ inputs.publish_type || 'DEFAULT_PUBLISH' }}"
+          if [ "${{ inputs.upload_only }}" = "true" ]; then
+            ARGS="$ARGS --upload-only"
+          fi
+          node scripts/publish-cws.mjs $ARGS

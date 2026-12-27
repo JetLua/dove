@@ -24,6 +24,115 @@
 		"message": "书签文件夹"
 	},
 	"choose_a_different_bookmark_folder": {
-		"message": "重置书签文件夹 "
+		"message": "切换书签文件夹"
+	},
+	"search_placeholder": {
+		"message": "搜索书签..."
+	},
+	"search_empty": {
+		"message": "未找到匹配的书签"
+	},
+	"search_empty_desc": {
+		"message": "试试其他关键词或网址。"
+	},
+	"empty_folder_title": {
+		"message": "该文件夹下暂无书签"
+	},
+	"empty_folder_desc": {
+		"message": "请先在浏览器中向该文件夹添加书签，或切换其他文件夹。"
+	},
+	"folder_missing": {
+		"message": "未找到之前选择的书签文件夹"
+	},
+	"folder_filter_placeholder": {
+		"message": "筛选文件夹..."
+	},
+	"no_folders": {
+		"message": "没有匹配的文件夹"
+	},
+	"cancel": {
+		"message": "取消"
+	},
+	"theme": {
+		"message": "外观"
+	},
+	"theme_system": {
+		"message": "跟随系统"
+	},
+	"theme_light": {
+		"message": "浅色"
+	},
+	"theme_dark": {
+		"message": "深色"
+	},
+	"density": {
+		"message": "图标密度"
+	},
+	"density_comfortable": {
+		"message": "舒适"
+	},
+	"density_compact": {
+		"message": "紧凑"
+	},
+	"open_in_new_tab": {
+		"message": "在新标签页打开"
+	},
+	"items_count": {
+		"message": "$COUNT$ 项",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
+	"prev_group": {
+		"message": "上一分组"
+	},
+	"next_group": {
+		"message": "下一分组"
+	},
+	"clear_search": {
+		"message": "清除搜索"
+	},
+	"close": {
+		"message": "关闭"
+	},
+	"shortcut_hint": {
+		"message": "← → 切换分组 · / 搜索"
+	},
+	"edit_mode": {
+		"message": "编辑书签"
+	},
+	"done": {
+		"message": "完成"
+	},
+	"delete_bookmark": {
+		"message": "删除书签"
+	},
+	"edit_bookmark": {
+		"message": "编辑书签"
+	},
+	"bookmark_title": {
+		"message": "名称"
+	},
+	"bookmark_url": {
+		"message": "网址"
+	},
+	"save": {
+		"message": "保存"
+	},
+	"deleted_toast": {
+		"message": "已删除「$TITLE$」",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
+	"undo": {
+		"message": "撤销"
+	},
+	"edit_hint": {
+		"message": "点击磁贴编辑 · 点击 × 删除书签"
 	}
 }

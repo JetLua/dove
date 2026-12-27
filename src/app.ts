@@ -1,9 +1,16 @@
 import {mount} from 'svelte'
-import App from './App.svelte'
 import './tw.css'
 
-const app = mount(App, {
-  target: document.getElementById('app')!,
-})
+async function bootstrap() {
+  if (import.meta.env.DEV) {
+    const {installDevMock} = await import('$lib/core/devMock')
+    installDevMock()
+  }
 
-export default app
+  const {default: App} = await import('./App.svelte')
+  mount(App, {
+    target: document.getElementById('app')!,
+  })
+}
+
+bootstrap()

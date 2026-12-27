@@ -1,10 +1,16 @@
 {
 	"name": "@relax/svelte",
-	"version": "0.0.1",
+	"version": "1.4.0",
 	"scripts": {
 		"dev": "vite dev --host",
 		"build:popup": "export page=popup && vite build -w",
-		"build:home": "export page=home && vite build -w"
+		"build:home": "export page=home && vite build -w",
+		"build:home:once": "page=home vite build",
+		"build:popup:once": "page=popup vite build",
+		"build": "bun run build:home:once && bun run build:popup:once",
+		"typecheck": "tsc --noEmit",
+		"package": "bun run build && node scripts/package.mjs",
+		"publish:cws": "node scripts/publish-cws.mjs"
 	},
 	"devDependencies": {
 		"@types/node": "latest",

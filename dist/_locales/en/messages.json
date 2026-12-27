@@ -24,6 +24,115 @@
 		"message": "Bookmark folder"
 	},
 	"choose_a_different_bookmark_folder": {
-		"message": "reset bookmark folder"
+		"message": "Switch bookmark folder"
+	},
+	"search_placeholder": {
+		"message": "Search bookmarks..."
+	},
+	"search_empty": {
+		"message": "No matching bookmarks"
+	},
+	"search_empty_desc": {
+		"message": "Try a different keyword or URL."
+	},
+	"empty_folder_title": {
+		"message": "No bookmarks in this folder"
+	},
+	"empty_folder_desc": {
+		"message": "Add bookmarks to this folder in Chrome, or choose another folder."
+	},
+	"folder_missing": {
+		"message": "Selected bookmark folder was not found."
+	},
+	"folder_filter_placeholder": {
+		"message": "Filter folders..."
+	},
+	"no_folders": {
+		"message": "No matching folders"
+	},
+	"cancel": {
+		"message": "Cancel"
+	},
+	"theme": {
+		"message": "Appearance"
+	},
+	"theme_system": {
+		"message": "System"
+	},
+	"theme_light": {
+		"message": "Light"
+	},
+	"theme_dark": {
+		"message": "Dark"
+	},
+	"density": {
+		"message": "Tile size"
+	},
+	"density_comfortable": {
+		"message": "Comfortable"
+	},
+	"density_compact": {
+		"message": "Compact"
+	},
+	"open_in_new_tab": {
+		"message": "Open in new tab"
+	},
+	"items_count": {
+		"message": "$COUNT$ items",
+		"placeholders": {
+			"count": {
+				"content": "$1"
+			}
+		}
+	},
+	"prev_group": {
+		"message": "Previous group"
+	},
+	"next_group": {
+		"message": "Next group"
+	},
+	"clear_search": {
+		"message": "Clear search"
+	},
+	"close": {
+		"message": "Close"
+	},
+	"shortcut_hint": {
+		"message": "← → switch groups · / search"
+	},
+	"edit_mode": {
+		"message": "Edit bookmarks"
+	},
+	"done": {
+		"message": "Done"
+	},
+	"delete_bookmark": {
+		"message": "Delete bookmark"
+	},
+	"edit_bookmark": {
+		"message": "Edit bookmark"
+	},
+	"bookmark_title": {
+		"message": "Title"
+	},
+	"bookmark_url": {
+		"message": "URL"
+	},
+	"save": {
+		"message": "Save"
+	},
+	"deleted_toast": {
+		"message": "Deleted \"$TITLE$\"",
+		"placeholders": {
+			"title": {
+				"content": "$1"
+			}
+		}
+	},
+	"undo": {
+		"message": "Undo"
+	},
+	"edit_hint": {
+		"message": "Click a tile to edit · Click × to delete"
 	}
 }
