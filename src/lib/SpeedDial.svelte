@@ -658,7 +658,12 @@
   <!-- Main Stage -->
   <main bind:this={stageEl} class="group/stage flex-1 min-h-0 relative overflow-hidden">
     {#if loading}
-      <div class="w-full h-full flex items-center justify-center p-6 overflow-hidden">
+      <div
+        class={[
+          'w-full h-full flex items-start justify-center overflow-hidden',
+          mode === 'home' ? 'px-6 pt-6 pb-10' : 'px-6 pt-3 pb-8',
+        ]}
+      >
         <div class={gridClass}>
           {#each Array(12) as _, idx (idx)}
             <div
@@ -700,7 +705,12 @@
       </div>
     {:else}
       {#if isSearching}
-        <div class="w-full h-full overflow-y-auto themed-scroll px-6 pt-3 pb-16">
+        <div
+          class={[
+            'w-full h-full overflow-y-auto themed-scroll',
+            mode === 'home' ? 'px-6 pt-6 pb-16' : 'px-6 pt-3 pb-12',
+          ]}
+        >
           {#if searchResults.length === 0}
             <div class="flex flex-col items-center justify-center pt-16 text-center">
               <Search size={28} strokeWidth={1.6} style="color: var(--ink-muted);" class="opacity-60 mb-3" />
@@ -748,9 +758,12 @@
             aria-label={g.title}
             data-group-index={gi}
             inert={gi !== activeIndex}
-            class="w-full h-full shrink-0 snap-start snap-always overflow-y-auto overscroll-y-contain themed-scroll px-6 pt-4 pb-10 flex flex-col"
+            class={[
+              'w-full h-full shrink-0 snap-start snap-always overflow-y-auto overscroll-y-contain themed-scroll flex flex-col',
+              mode === 'home' ? 'px-6 pt-6 pb-10' : 'px-6 pt-3 pb-8',
+            ]}
           >
-            <div class="w-fit max-w-full m-auto">
+            <div class="w-fit max-w-full mx-auto">
               <div class={gridClass}>
                 {#each g.items as item (item.id)}
                   <BookmarkTile
